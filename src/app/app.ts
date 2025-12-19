@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, inject, effect } from '@angular/core';
+import { RouterOutlet, Router } from '@angular/router';
+import { AuthStore } from '../stores/auth.store';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,16 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('app-superviseur');
+  private authStore = inject(AuthStore);
+  private router = inject(Router);
+
+  constructor() {
+    effect(() => {
+      if (this.authStore.isAuthenticated()) {
+        this.router.navigate(['/dashboard']);
+      } else {
+        this.router.navigate(['/auth']);
+      }
+    });
+  }
 }
