@@ -1,0 +1,20 @@
+    <div class="workers">
+      <h2>Workers Management</h2>
+      <div class="add-worker">
+        <input [(ngModel)]="newWorkerName" placeholder="Name" name="name">
+        <input [(ngModel)]="newWorkerEmail" placeholder="Email" name="email">
+        <button (click)="addWorker()">Add Worker</button>
+      </div>
+      <div class="workers-list">
+        @for (worker of workersStore.workers(); track worker.id) {
+          <div class="worker-card">
+            <h3>{{ worker.name }}</h3>
+            <p>{{ worker.email }}</p>
+            <p>Status: {{ worker.status }}</p>
+            <button (click)="toggleStatus(worker)">Toggle Status</button>
+            <button (click)="removeWorker(worker.id)">Remove</button>
+            <button (click)="logAction(worker.id)">Log Action</button>
+          </div>
+        }
+      </div>
+    </div>

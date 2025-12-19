@@ -1,0 +1,29 @@
+    <div class="statistics">
+      <h2>Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Workers</h3>
+          <p>{{ statisticsStore.statistics().totalWorkers }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>Active Workers</h3>
+          <p>{{ statisticsStore.statistics().activeWorkers }}</p>
+        </div>
+        <div class="stat-card">
+          <h3>Average Work Duration</h3>
+          <p>{{ statisticsStore.statistics().averageWorkDuration | number:'1.1-1' }} min</p>
+        </div>
+        <div class="stat-card">
+          <h3>Most Active Worker</h3>
+          <p>{{ statisticsStore.statistics().mostActiveWorker?.name || 'None' }}</p>
+        </div>
+      </div>
+      <div class="actions-per-worker">
+        <h3>Actions per Worker</h3>
+        <ul>
+          @for (workerId of objectKeys(statisticsStore.statistics().actionsPerWorker); track workerId) {
+            <li>{{ workerId }}: {{ statisticsStore.statistics().actionsPerWorker[workerId] }}</li>
+          }
+        </ul>
+      </div>
+    </div>

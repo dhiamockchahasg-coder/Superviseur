@@ -1,0 +1,26 @@
+    <div class="auth-container">
+      <div class="auth-card">
+        <h2>{{ isLogin() ? 'Login' : 'Signup' }}</h2>
+        <form (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" [(ngModel)]="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" [(ngModel)]="password" name="password" required>
+          </div>
+          @if (!isLogin()) {
+            <div class="form-group">
+              <label for="displayName">Display Name</label>
+              <input id="displayName" [(ngModel)]="displayName" name="displayName" required>
+            </div>
+          }
+          <button type="submit" [disabled]="authStore.loading()">{{ authStore.loading() ? 'Loading...' : (isLogin() ? 'Login' : 'Signup') }}</button>
+          @if (authStore.error()) {
+            <p class="error">{{ authStore.error() }}</p>
+          }
+        </form>
+        <button (click)="toggleMode()">{{ isLogin() ? 'Need an account? Signup' : 'Already have an account? Login' }}</button>
+      </div>
+    </div>

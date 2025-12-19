@@ -1,0 +1,6 @@
+    .workers { padding: 1rem; }
+    .add-worker { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input { padding: 0.5rem; }
+    button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .workers-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+    .worker-card { border: 1px solid #ccc; padding: 1rem; border-radius: 8px; }

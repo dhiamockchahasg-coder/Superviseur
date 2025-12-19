@@ -14,12 +14,6 @@ export class App {
   private router = inject(Router);
 
   constructor() {
-    effect(() => {
-      if (this.authStore.isAuthenticated()) {
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.router.navigate(['/auth']);
-      }
-    });
+    // Removed the effect to avoid conflicts with routing
   }
 }

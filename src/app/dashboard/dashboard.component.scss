@@ -1,0 +1,6 @@
+    .dashboard { height: 100vh; display: flex; flex-direction: column; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f8f9fa; }
+    nav { display: flex; gap: 1rem; }
+    button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button.active { background: #0056b3; }
+    main { flex: 1; overflow: hidden; }

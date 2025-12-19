@@ -1,0 +1,17 @@
+    <div class="dashboard">
+      <header>
+        <h1>Supervisor Dashboard</h1>
+        <nav>
+          <button (click)="setView('workers')" [class.active]="currentView() === 'workers'">Workers</button>
+          <button (click)="setView('statistics')" [class.active]="currentView() === 'statistics'">Statistics</button>
+        </nav>
+        <button (click)="authStore.logout()">Logout</button>
+      </header>
+      <main [@slide]="currentView()">
+        @if (currentView() === 'workers') {
+          <app-workers (dataInserted)="onDataInserted()"></app-workers>
+        } @else {
+          <app-statistics></app-statistics>
+        }
+      </main>
+    </div>
